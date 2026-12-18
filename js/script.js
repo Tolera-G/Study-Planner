@@ -15,9 +15,15 @@ function saveTasks() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
 function loadTasks() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved === null) return [];
-  return JSON.parse(saved);
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === null) return [];
+
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
 }
 // ===== 2. STATE =====
 let tasks = [];
