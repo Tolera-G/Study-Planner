@@ -26,7 +26,8 @@ function loadTasks() {
   }
 }
 // ===== 2. STATE =====
-let tasks = [];
+let tasks = loadTasks();
+let currentFilter = "all";
 // ===== 3. RENDER =====
 function render() {
   taskList.innerHTML = "";
