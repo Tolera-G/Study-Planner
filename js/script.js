@@ -44,6 +44,7 @@ function getVisibleTasks() {
 }
 function render() {
   taskList.innerHTML = "";
+    const visibleTasks = getVisibleTasks();
   emptyMessage.hidden = tasks.length > 0;
 
     const doneCount = tasks.filter(function (task) {
@@ -55,7 +56,7 @@ function render() {
     taskCount.textContent = doneCount + " of " + tasks.length + " done";
   }
 
-  tasks.forEach(function (task) {
+  visibleTasks.forEach(function (task) {
     const li = document.createElement("li");
     li.className = task.done ? "task done" : "task";
 
