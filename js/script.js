@@ -29,6 +29,19 @@ function loadTasks() {
 let tasks = loadTasks();
 let currentFilter = "all";
 // ===== 3. RENDER =====
+function getVisibleTasks() {
+  if (currentFilter === "active") {
+    return tasks.filter(function (task) {
+      return !task.done;
+    });
+  }
+  if (currentFilter === "completed") {
+    return tasks.filter(function (task) {
+      return task.done;
+    });
+  }
+  return tasks;
+}
 function render() {
   taskList.innerHTML = "";
   emptyMessage.hidden = tasks.length > 0;
