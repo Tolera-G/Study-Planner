@@ -94,6 +94,12 @@ function render() {
     li.append(info, actions);
     taskList.append(li);
   });
+  filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    currentFilter = button.dataset.filter;
+    render();
+  });
+});
 }
 // ===== 4. EVENT LISTENERS =====
 taskForm.addEventListener("submit", function (event) {
