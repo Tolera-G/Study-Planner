@@ -45,6 +45,9 @@ function getVisibleTasks() {
 function render() {
   taskList.innerHTML = "";
     const visibleTasks = getVisibleTasks();
+      filterButtons.forEach(function (button) {
+    button.classList.toggle("active", button.dataset.filter === currentFilter);
+  });
   emptyMessage.hidden = tasks.length > 0;
 
     const doneCount = tasks.filter(function (task) {
