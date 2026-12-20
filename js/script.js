@@ -48,7 +48,11 @@ function render() {
       filterButtons.forEach(function (button) {
     button.classList.toggle("active", button.dataset.filter === currentFilter);
   });
-  emptyMessage.hidden = tasks.length > 0;
+    emptyMessage.hidden = visibleTasks.length > 0;
+  emptyMessage.textContent =
+    tasks.length === 0
+      ? "No tasks yet. Add your first one above."
+      : "No tasks in this filter.";
 
     const doneCount = tasks.filter(function (task) {
     return task.done;
