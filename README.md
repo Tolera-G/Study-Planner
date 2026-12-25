@@ -1,6 +1,7 @@
 # Study Planner
 
 A simple study planner where you add tasks, mark them done, delete them and filter them. Your tasks are saved in the browser, so they are still there after a refresh.
+**Live demo:** [https://tolera-g.github.io/Study-Planner/](https://tolera-g.github.io/Study-Planner/)
 
 ![Study Planner screenshot](assets/screenshot.png)
 
